@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday | Luxury Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Music Control -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle Musik">
+    <span class="music-icon">♪</span>
+    <span id="music-label">Play Music</span>
+  </button>
+  <audio id="bg-music" loop>
+    <source src="assets/music/birthday.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content reveal">
+      <p class="subtitle">A SPECIAL CELEBRATION</p>
+      <h1 class="title">Happy Birthday</h1>
+      <h2 class="recipient-name">Nama Spesial</h2>
+      <p class="hero-desc">
+        Merayakan setiap langkah, tawa, dan kenangan indah yang telah kamu ciptakan.
+      </p>
+      <a href="#profile" class="btn-gold">Open Invitation</a>
+    </div>
+  </header>
+
+  <!-- Profile Section -->
+  <section id="profile" class="section profile-section">
+    <div class="container reveal">
+      <div class="profile-grid">
+        <div class="profile-image-wrap">
+          <img src="assets/images/profile.jpg" alt="Foto Profil" class="profile-img" onerror="this.src='https://placehold.co/600x750/1a1a1a/d4af37?text=profile.jpg'" />
+          <div class="frame-border"></div>
+        </div>
+        <div class="profile-text">
+          <p class="section-tag">THE STAR OF THE DAY</p>
+          <h3>Wishing You Pure Elegance & Joy</h3>
+          <p>
+            Di hari yang istimewa ini, semoga setiap impian yang sedang kamu perjuangkan
+            segera menemukan jalannya. Tetaplah bersinar dengan caramu sendiri,
+            dikelilingi oleh kebahagiaan, kesehatan, dan orang-orang yang tulus menyayangimu.
+          </p>
+          <p class="signature">— With Love & Best Wishes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memories Gallery -->
+  <section id="memories" class="section memories-section">
+    <div class="container reveal">
+      <div class="section-header">
+        <p class="section-tag">PRECIOUS MOMENTS</p>
+        <h3>Captured Memories</h3>
+      </div>
+      <div class="gallery-grid">
+        <div class="memory-card">
+          <img src="assets/images/memory1.jpg" alt="Kenangan 1" onerror="this.src='https://placehold.co/800x600/1a1a1a/d4af37?text=memory1.jpg'" />
+          <div class="memory-caption">
+            <span>Chapter I</span>
+            <p>Momen sederhana yang selalu terasa istimewa.</p>
+          </div>
+        </div>
+        <div class="memory-card">
+          <img src="assets/images/memory2.jpg" alt="Kenangan 2" onerror="this.src='https://placehold.co/800x600/1a1a1a/d4af37?text=memory2.jpg'" />
+          <div class="memory-caption">
+            <span>Chapter II</span>
+            <p>Tawa yang tak pernah lekang oleh waktu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Make a Wish / Cake Section -->
+  <section id="wish" class="section wish-section">
+    <div class="container reveal text-center">
+      <p class="section-tag">MAKE A WISH</p>
+      <h3>Tutup Mata & Buat Permintaan</h3>
+      <div class="cake-wrap">
+        <img src="assets/images/cake.png" alt="Kue Ulang Tahun" class="cake-img" onerror="this.src='https://placehold.co/450x450/0f0f0f/d4af37?text=cake.png'" />
+      </div>
+      <button id="celebrate-btn" class="btn-gold">Tiup Lilin & Rayakan</button>
+      <p id="wish-message" class="wish-message hidden">
+        Selamat ulang tahun! Semoga semua doa terbaikmu dikabulkan tahun ini. ✨
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Crafted with elegance for a timeless celebration &copy; 2026</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
