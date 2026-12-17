@@ -1,17 +1,16 @@
-# Birthday Luxury Website
+# 20th Birthday Luxury Website
 
-Website ucapan ulang tahun bertema elegan (Hitam & Emas) berbasis HTML, CSS, dan JavaScript murni dengan kue ulang tahun interaktif yang lilinnya dapat ditiup satu per satu.
+Website ucapan ulang tahun ke-20 bertema elegan (Hitam & Emas) berbasis HTML, CSS, dan JavaScript murni. Dilengkapi kue 2 tingkat dengan **lilin angka 20 interaktif** yang dapat ditiup satu per satu dan memunculkan **buku catatan pesan spesial** saat semua lilin padam.
 
 ## Struktur File di Repository
-- `index.html` — Halaman utama
-- `css/style.css` — Styling tema luxury, kue, lilin, dan responsif
-- `js/script.js` — Kontrol musik, scroll reveal, tiup lilin satu per satu, dan efek confetti emas
+- `index.html` — Halaman utama, kue angka 20, dan isi pesan buku catatan
+- `css/style.css` — Styling tema luxury, kue 2 tingkat, lilin angka 20, dan buku catatan
+- `js/script.js` — Kontrol musik, scroll reveal, interaksi tiup lilin 2 & 0, dan efek confetti emas
 - `profile.jpg` — Foto utama profil
 - `memory1.jpg` & `memory2.jpg` — Foto kenangan
 - `birthday.mp3` — Musik latar (opsional)
 
-## Cara Deploy ke GitHub Pages
-1. Simpan semua file di repository GitHub.
-2. Buka **Settings** → **Pages**.
-3. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-4. Tunggu proses deployment selesai, lalu buka link GitHub Pages dan tekan `Ctrl + Shift + R` untuk memuat ulang.
+## Cara Edit Pesan & Deploy
+1. Ubah teks `Nama Spesial` dan isi paragraf di dalam `<div class="notebook-body">` pada file `index.html`.
+2. Simpan semua perubahan ke repository GitHub (`main` branch).
+3. Buka situs GitHub Pages dan tekan `Ctrl + Shift + R` untuk memuat versi terbaru.
