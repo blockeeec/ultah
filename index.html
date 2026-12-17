@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday | Luxury Edition</title>
+  <title>Happy 20th Birthday | Luxury Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -24,11 +24,11 @@
   <!-- Hero Section -->
   <header class="hero">
     <div class="hero-content reveal active">
-      <p class="subtitle">A SPECIAL CELEBRATION</p>
+      <p class="subtitle">A SPECIAL 20TH CELEBRATION</p>
       <h1 class="title">Happy Birthday</h1>
       <h2 class="recipient-name">Nama Spesial</h2>
       <p class="hero-desc">
-        Merayakan setiap langkah, tawa, dan kenangan indah yang telah kamu ciptakan.
+        Selamat memasuki usia ke-20. Merayakan setiap langkah, tawa, dan kenangan indah yang telah kamu ciptakan.
       </p>
       <a href="#profile" class="btn-gold">Open Invitation</a>
     </div>
@@ -82,65 +82,88 @@
     </div>
   </section>
 
-  <!-- Make a Wish / Interactive Cake Candles -->
+  <!-- Make a Wish / Interactive 20 Cake Candles -->
   <section id="wish" class="section wish-section">
     <div class="container reveal text-center">
-      <p class="section-tag">MAKE A WISH</p>
-      <h3>Tiup Lilin Satu per Satu</h3>
-      <p class="wish-hint">Klik lilinnya langsung atau tekan tombol di bawah untuk meniup satu per satu.</p>
-      <p id="candle-status" class="candle-status">Lilin menyala: 5 / 5</p>
+      <p class="section-tag">TURNING 20</p>
+      <h3>Tiup Lilin Angka 20</h3>
+      <p class="wish-hint">Klik langsung lilin angka <strong>2</strong> dan <strong>0</strong> untuk meniupnya satu per satu.</p>
+      <p id="candle-status" class="candle-status">Lilin menyala: 2 / 2</p>
 
-      <!-- Luxury Cake -->
+      <!-- Luxury 2-Tier Cake with Number Candles 2 & 0 -->
       <div class="cake-stage">
         <div class="candles-row" id="candles-row">
-          <button type="button" class="candle lit" data-index="0" aria-label="Lilin 1">
+          <button type="button" class="number-candle lit" data-number="2" aria-label="Tiup lilin angka 2">
             <span class="flame"></span>
             <span class="smoke"></span>
-            <span class="stick"></span>
+            <span class="wick"></span>
+            <span class="digit">2</span>
           </button>
-          <button type="button" class="candle lit" data-index="1" aria-label="Lilin 2">
+          <button type="button" class="number-candle lit" data-number="0" aria-label="Tiup lilin angka 0">
             <span class="flame"></span>
             <span class="smoke"></span>
-            <span class="stick"></span>
-          </button>
-          <button type="button" class="candle lit" data-index="2" aria-label="Lilin 3">
-            <span class="flame"></span>
-            <span class="smoke"></span>
-            <span class="stick"></span>
-          </button>
-          <button type="button" class="candle lit" data-index="3" aria-label="Lilin 4">
-            <span class="flame"></span>
-            <span class="smoke"></span>
-            <span class="stick"></span>
-          </button>
-          <button type="button" class="candle lit" data-index="4" aria-label="Lilin 5">
-            <span class="flame"></span>
-            <span class="smoke"></span>
-            <span class="stick"></span>
+            <span class="wick"></span>
+            <span class="digit">0</span>
           </button>
         </div>
 
-        <div class="cake-body">
-          <div class="cake-icing"></div>
-          <div class="cake-cream-line"></div>
-          <div class="cake-base"></div>
+        <!-- Top Tier -->
+        <div class="cake-tier tier-top">
+          <div class="icing-drip"></div>
+          <div class="tier-dots">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
         </div>
+
+        <!-- Bottom Tier -->
+        <div class="cake-tier tier-bottom">
+          <div class="icing-drip"></div>
+          <div class="tier-dots">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
         <div class="cake-plate"></div>
       </div>
 
       <div class="wish-actions">
-        <button type="button" id="blow-next-btn" class="btn-gold">Tiup 1 Lilin</button>
-        <button type="button" id="relight-btn" class="btn-outline-gold">Nyalakan Lagi</button>
+        <button type="button" id="relight-btn" class="btn-outline-gold hidden">Nyalakan Lilin Lagi</button>
       </div>
 
-      <p id="wish-message" class="wish-message hidden">
-        Semua lilin sudah padam! Selamat ulang tahun, semoga setiap harapanmu terwujud. ✨
-      </p>
+      <!-- Secret Notebook Message (Muncul setelah semua lilin padam) -->
+      <div id="notebook-wrap" class="notebook-wrap hidden">
+        <div class="notebook">
+          <div class="notebook-rings" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="notebook-header">
+            <span class="notebook-date">Catatan Khusus — Edisi ke-20</span>
+            <h4>Untukmu di Hari Ulang Tahunmu</h4>
+          </div>
+          <div class="notebook-body">
+            <p>Hai,</p>
+            <p>
+              Selamat ulang tahun yang ke-20! Akhirnya semua lilinnya sudah padam.
+              Terima kasih sudah bertahan, berjuang, dan tetap menjadi pribadi yang hebat sampai di titik ini.
+            </p>
+            <p>
+              Di kepala dua ini, semoga semua hal baik yang kamu impikan perlahan menjadi nyata.
+              Semoga selalu diberi kesehatan, rezeki yang lancar, hati yang tenang, dan langkah yang dimudahkan.
+            </p>
+            <p>
+              Jangan lupa untuk tetap bahagia dan menikmati setiap prosesnya. Kamu berhak mendapatkan semua hal indah di dunia ini!
+            </p>
+          </div>
+          <div class="notebook-footer">
+            <p class="notebook-sign">— Dari aku yang selalu mendoakan yang terbaik</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer class="footer">
-    <p>Crafted with elegance for a timeless celebration &copy; 2026</p>
+    <p>Crafted with elegance for a timeless 20th celebration &copy; 2026</p>
   </footer>
 
   <script src="js/script.js"></script>
