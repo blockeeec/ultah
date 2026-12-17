@@ -13,7 +13,7 @@
   <canvas id="confetti-canvas"></canvas>
 
   <!-- Music Control -->
-  <button id="music-toggle" class="music-btn" aria-label="Toggle Musik">
+  <button type="button" id="music-toggle" class="music-btn" aria-label="Toggle Musik">
     <span class="music-icon">♪</span>
     <span id="music-label">Play Music</span>
   </button>
@@ -36,7 +36,7 @@
 
   <!-- Profile Section -->
   <section id="profile" class="section profile-section">
-    <div class="container reveal">
+    <div class="container reveal active">
       <div class="profile-grid">
         <div class="profile-image-wrap">
           <img src="profile.jpg" alt="Foto Profil" class="profile-img" onerror="this.src='https://placehold.co/600x750/1a1a1a/d4af37?text=profile.jpg'" />
@@ -58,7 +58,7 @@
 
   <!-- Memories Gallery -->
   <section id="memories" class="section memories-section">
-    <div class="container reveal">
+    <div class="container reveal active">
       <div class="section-header">
         <p class="section-tag">PRECIOUS MOMENTS</p>
         <h3>Captured Memories</h3>
@@ -84,7 +84,7 @@
 
   <!-- Make a Wish / Interactive 20 Cake Candles -->
   <section id="wish" class="section wish-section">
-    <div class="container reveal text-center">
+    <div class="container reveal active text-center">
       <p class="section-tag">TURNING 20</p>
       <h3>Tiup Lilin Angka 20</h3>
       <p class="wish-hint">Klik langsung lilin angka <strong>2</strong> dan <strong>0</strong> untuk meniupnya satu per satu.</p>
@@ -130,7 +130,7 @@
         <button type="button" id="relight-btn" class="btn-outline-gold hidden">Nyalakan Lilin Lagi</button>
       </div>
 
-      <!-- Secret Notebook Message (Muncul setelah semua lilin padam) -->
+      <!-- Secret Notebook Message -->
       <div id="notebook-wrap" class="notebook-wrap hidden">
         <div class="notebook">
           <div class="notebook-rings" aria-hidden="true">
@@ -166,6 +166,6 @@
     <p>Crafted with elegance for a timeless 20th celebration &copy; 2026</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=20261218"></script>
 </body>
 </html>
