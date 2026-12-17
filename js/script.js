@@ -21,7 +21,7 @@ if (musicToggle && bgMusic && musicLabel) {
   });
 }
 
-// Scroll Reveal Animation (aman di semua posisi scroll & muat ulang)
+// Scroll Reveal Animation
 const revealElements = document.querySelectorAll('.reveal');
 
 function showVisibleElements() {
@@ -54,15 +54,18 @@ if (canvas && ctx) {
   resizeCanvas();
 }
 
-function launchConfetti() {
+function launchConfetti(xPos, yPos, count = 70) {
   if (!canvas || !ctx) return;
   const colors = ['#d4af37', '#f3e5ab', '#ffffff', '#b8860b'];
-  for (let i = 0; i < 140; i++) {
+  const originX = typeof xPos === 'number' ? xPos : canvas.width / 2;
+  const originY = typeof yPos === 'number' ? yPos : canvas.height / 2;
+
+  for (let i = 0; i < count; i++) {
     particles.push({
-      x: canvas.width / 2,
-      y: canvas.height / 2,
-      vx: (Math.random() - 0.5) * 14,
-      vy: (Math.random() - 0.7) * 14,
+      x: originX,
+      y: originY,
+      vx: (Math.random() - 0.5) * 12,
+      vy: (Math.random() - 0.8) * 12,
       size: Math.random() * 6 + 3,
       color: colors[Math.floor(Math.random() * colors.length)],
       alpha: 1,
@@ -95,31 +98,79 @@ function updateConfetti() {
   }
 }
 
-// Celebrate Button + Cake Video
-const celebrateBtn = document.getElementById('celebrate-btn');
+// Blow Out Candles One by One
+const candles = Array.from(document.querySelectorAll('.candle'));
+const blowNextBtn = document.getElementById('blow-next-btn');
+const relightBtn = document.getElementById('relight-btn');
+const candleStatus = document.getElementById('candle-status');
 const wishMessage = document.getElementById('wish-message');
-const cakeVideo = document.getElementById('cake-video');
 
-if (celebrateBtn) {
-  celebrateBtn.addEventListener('click', () => {
+function updateCandleUI(lastBlownEl) {
+  const litCount = candles.filter((c) => c.classList.contains('lit')).length;
+
+  if (candleStatus) {
+    candleStatus.textContent = `Lilin menyala: ${litCount} / ${candles.length}`;
+  }
+
+  if (blowNextBtn) {
+    blowNextBtn.textContent = litCount > 0 ? 'Tiup 1 Lilin' : 'Semua Lilin Padam';
+    blowNextBtn.disabled = litCount === 0;
+  }
+
+  if (litCount === 0) {
     if (wishMessage) {
       wishMessage.classList.remove('hidden');
     }
-    launchConfetti();
-
-    if (cakeVideo) {
-      cakeVideo.muted = false;
-      cakeVideo.play().catch(() => {
-        cakeVideo.muted = true;
-        cakeVideo.play().catch(() => {});
-      });
-    }
-
+    const rect = lastBlownEl ? lastBlownEl.getBoundingClientRect() : null;
+    launchConfetti(
+      rect ? rect.left + rect.width / 2 : undefined,
+      rect ? rect.top : undefined,
+      150
+    );
     if (!isPlaying && bgMusic && musicLabel) {
       bgMusic.play().then(() => {
         isPlaying = true;
         musicLabel.textContent = 'Pause Music';
       }).catch(() => {});
     }
+  }
+}
+
+function blowOutCandle(candleEl) {
+  if (!candleEl || !candleEl.classList.contains('lit')) return;
+  candleEl.classList.remove('lit');
+  candleEl.classList.remove('blown');
+  void candleEl.offsetWidth;
+  candleEl.classList.add('blown');
+  updateCandleUI(candleEl);
+}
+
+candles.forEach((candle) => {
+  candle.addEventListener('click', () => {
+    blowOutCandle(candle);
+  });
+});
+
+if (blowNextBtn) {
+  blowNextBtn.addEventListener('click', () => {
+    const nextLit = candles.find((c) => c.classList.contains('lit'));
+    if (nextLit) {
+      blowOutCandle(nextLit);
+    }
   });
 }
+
+if (relightBtn) {
+  relightBtn.addEventListener('click', () => {
+    candles.forEach((c) => {
+      c.classList.remove('blown');
+      c.classList.add('lit');
+    });
+    if (wishMessage) {
+      wishMessage.classList.add('hidden');
+    }
+    updateCandleUI();
+  });
+}
+
+updateCandleUI();
