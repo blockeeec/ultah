@@ -54,7 +54,7 @@ if (canvas && ctx) {
   resizeCanvas();
 }
 
-function launchConfetti(xPos, yPos, count = 70) {
+function launchConfetti(xPos, yPos, count = 140) {
   if (!canvas || !ctx) return;
   const colors = ['#d4af37', '#f3e5ab', '#ffffff', '#b8860b'];
   const originX = typeof xPos === 'number' ? xPos : canvas.width / 2;
@@ -64,8 +64,8 @@ function launchConfetti(xPos, yPos, count = 70) {
     particles.push({
       x: originX,
       y: originY,
-      vx: (Math.random() - 0.5) * 12,
-      vy: (Math.random() - 0.8) * 12,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.8) * 14,
       size: Math.random() * 6 + 3,
       color: colors[Math.floor(Math.random() * colors.length)],
       alpha: 1,
@@ -98,34 +98,34 @@ function updateConfetti() {
   }
 }
 
-// Blow Out Candles One by One
-const candles = Array.from(document.querySelectorAll('.candle'));
-const blowNextBtn = document.getElementById('blow-next-btn');
-const relightBtn = document.getElementById('relight-btn');
+// Interactive Number 20 Candles & Secret Notebook
+const candles = Array.from(document.querySelectorAll('.number-candle'));
 const candleStatus = document.getElementById('candle-status');
-const wishMessage = document.getElementById('wish-message');
+const relightBtn = document.getElementById('relight-btn');
+const notebookWrap = document.getElementById('notebook-wrap');
 
 function updateCandleUI(lastBlownEl) {
   const litCount = candles.filter((c) => c.classList.contains('lit')).length;
 
   if (candleStatus) {
-    candleStatus.textContent = `Lilin menyala: ${litCount} / ${candles.length}`;
-  }
-
-  if (blowNextBtn) {
-    blowNextBtn.textContent = litCount > 0 ? 'Tiup 1 Lilin' : 'Semua Lilin Padam';
-    blowNextBtn.disabled = litCount === 0;
+    candleStatus.textContent = litCount > 0
+      ? `Lilin menyala: ${litCount} / ${candles.length}`
+      : 'Semua lilin sudah padam!';
   }
 
   if (litCount === 0) {
-    if (wishMessage) {
-      wishMessage.classList.remove('hidden');
+    if (notebookWrap) {
+      notebookWrap.classList.remove('hidden');
+      notebookWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (relightBtn) {
+      relightBtn.classList.remove('hidden');
     }
     const rect = lastBlownEl ? lastBlownEl.getBoundingClientRect() : null;
     launchConfetti(
       rect ? rect.left + rect.width / 2 : undefined,
       rect ? rect.top : undefined,
-      150
+      160
     );
     if (!isPlaying && bgMusic && musicLabel) {
       bgMusic.play().then(() => {
@@ -151,24 +151,16 @@ candles.forEach((candle) => {
   });
 });
 
-if (blowNextBtn) {
-  blowNextBtn.addEventListener('click', () => {
-    const nextLit = candles.find((c) => c.classList.contains('lit'));
-    if (nextLit) {
-      blowOutCandle(nextLit);
-    }
-  });
-}
-
 if (relightBtn) {
   relightBtn.addEventListener('click', () => {
     candles.forEach((c) => {
       c.classList.remove('blown');
       c.classList.add('lit');
     });
-    if (wishMessage) {
-      wishMessage.classList.add('hidden');
+    if (notebookWrap) {
+      notebookWrap.classList.add('hidden');
     }
+    relightBtn.classList.add('hidden');
     updateCandleUI();
   });
 }
