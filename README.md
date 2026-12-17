@@ -1,14 +1,13 @@
 # Birthday Luxury Website
 
-Website ucapan ulang tahun bertema elegan (Hitam & Emas) berbasis HTML, CSS, dan JavaScript murni.
+Website ucapan ulang tahun bertema elegan (Hitam & Emas) berbasis HTML, CSS, dan JavaScript murni dengan kue ulang tahun interaktif yang lilinnya dapat ditiup satu per satu.
 
 ## Struktur File di Repository
 - `index.html` — Halaman utama
-- `css/style.css` — Styling tema luxury & responsif
-- `js/script.js` — Kontrol musik, scroll reveal, video kue, dan efek confetti emas
+- `css/style.css` — Styling tema luxury, kue, lilin, dan responsif
+- `js/script.js` — Kontrol musik, scroll reveal, tiup lilin satu per satu, dan efek confetti emas
 - `profile.jpg` — Foto utama profil
 - `memory1.jpg` & `memory2.jpg` — Foto kenangan
-- `cake.mp4` — Video kue ulang tahun
 - `birthday.mp3` — Musik latar (opsional)
 
 ## Cara Deploy ke GitHub Pages
