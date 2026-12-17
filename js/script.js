@@ -82,7 +82,30 @@ function updateConfetti() {
     animationId = null;
   }
 }
+// Celebrate Button
+const celebrateBtn = document.getElementById('celebrate-btn');
+const wishMessage = document.getElementById('wish-message');
+const cakeVideo = document.getElementById('cake-video');
 
+celebrateBtn.addEventListener('click', () => {
+  wishMessage.classList.remove('hidden');
+  launchConfetti();
+
+  if (cakeVideo) {
+    cakeVideo.muted = false; // ubah ke true jika video tidak ingin bersuara
+    cakeVideo.play().catch(() => {
+      cakeVideo.muted = true;
+      cakeVideo.play().catch(() => {});
+    });
+  }
+
+  if (!isPlaying) {
+    bgMusic.play().then(() => {
+      isPlaying = true;
+      musicLabel.textContent = 'Pause Music';
+    }).catch(() => {});
+  }
+});
 // Celebrate Button
 const celebrateBtn = document.getElementById('celebrate-btn');
 const wishMessage = document.getElementById('wish-message');
