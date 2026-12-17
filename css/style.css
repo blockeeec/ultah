@@ -302,7 +302,15 @@ body {
   transform: translateY(28px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
-
+.cake-video {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  display: block;
+  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+}
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
