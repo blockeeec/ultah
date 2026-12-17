@@ -336,12 +336,11 @@ body {
   box-shadow: 0 0 16px rgba(255, 190, 11, 0.95), 0 0 30px rgba(212, 175, 55, 0.65);
   transform-origin: bottom center;
   animation: flicker 0.45s infinite alternate ease-in-out;
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  display: none;
 }
 
 .number-candle.lit .flame {
-  opacity: 1;
+  display: block;
 }
 
 .wick {
@@ -557,14 +556,8 @@ body {
 
 /* Scroll Reveal */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (max-width: 768px) {
