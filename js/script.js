@@ -4,47 +4,58 @@ const musicLabel = document.getElementById('music-label');
 const bgMusic = document.getElementById('bg-music');
 let isPlaying = false;
 
-musicToggle.addEventListener('click', () => {
-  if (!isPlaying) {
-    bgMusic.play().then(() => {
-      isPlaying = true;
-      musicLabel.textContent = 'Pause Music';
-    }).catch(() => {
-      musicLabel.textContent = 'Add birthday.mp3';
-    });
-  } else {
-    bgMusic.pause();
-    isPlaying = false;
-    musicLabel.textContent = 'Play Music';
-  }
-});
-
-// Scroll Reveal Animation
-const revealElements = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('active');
+if (musicToggle && bgMusic && musicLabel) {
+  musicToggle.addEventListener('click', () => {
+    if (!isPlaying) {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicLabel.textContent = 'Pause Music';
+      }).catch(() => {
+        musicLabel.textContent = 'Add birthday.mp3';
+      });
+    } else {
+      bgMusic.pause();
+      isPlaying = false;
+      musicLabel.textContent = 'Play Music';
     }
   });
-}, { threshold: 0.15 });
+}
 
-revealElements.forEach((el) => revealObserver.observe(el));
+// Scroll Reveal Animation (aman di semua posisi scroll & muat ulang)
+const revealElements = document.querySelectorAll('.reveal');
+
+function showVisibleElements() {
+  revealElements.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', showVisibleElements, { passive: true });
+window.addEventListener('load', showVisibleElements);
+showVisibleElements();
 
 // Gold Confetti Celebration
 const canvas = document.getElementById('confetti-canvas');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 let particles = [];
 let animationId = null;
 
 function resizeCanvas() {
+  if (!canvas) return;
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+
+if (canvas && ctx) {
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+}
 
 function launchConfetti() {
+  if (!canvas || !ctx) return;
   const colors = ['#d4af37', '#f3e5ab', '#ffffff', '#b8860b'];
   for (let i = 0; i < 140; i++) {
     particles.push({
@@ -62,6 +73,7 @@ function launchConfetti() {
 }
 
 function updateConfetti() {
+  if (!canvas || !ctx) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   particles = particles.filter((p) => p.alpha > 0.02);
 
@@ -82,55 +94,32 @@ function updateConfetti() {
     animationId = null;
   }
 }
-// Celebrate Button
+
+// Celebrate Button + Cake Video
 const celebrateBtn = document.getElementById('celebrate-btn');
 const wishMessage = document.getElementById('wish-message');
 const cakeVideo = document.getElementById('cake-video');
 
-celebrateBtn.addEventListener('click', () => {
-  wishMessage.classList.remove('hidden');
-  launchConfetti();
+if (celebrateBtn) {
+  celebrateBtn.addEventListener('click', () => {
+    if (wishMessage) {
+      wishMessage.classList.remove('hidden');
+    }
+    launchConfetti();
 
-  if (cakeVideo) {
-    cakeVideo.muted = false; // ubah ke true jika video tidak ingin bersuara
-    cakeVideo.play().catch(() => {
-      cakeVideo.muted = true;
-      cakeVideo.play().catch(() => {});
-    });
-  }
+    if (cakeVideo) {
+      cakeVideo.muted = false;
+      cakeVideo.play().catch(() => {
+        cakeVideo.muted = true;
+        cakeVideo.play().catch(() => {});
+      });
+    }
 
-  if (!isPlaying) {
-    bgMusic.play().then(() => {
-      isPlaying = true;
-      musicLabel.textContent = 'Pause Music';
-    }).catch(() => {});
-  }
-});
-// Celebrate Button
-const celebrateBtn = document.getElementById('celebrate-btn');
-const wishMessage = document.getElementById('wish-message');
-
-celebrateBtn.addEventListener('click', () => {
-  wishMessage.classList.remove('hidden');
-  launchConfetti();
-  if (!isPlaying) {
-    bgMusic.play().then(() => {
-      isPlaying = true;
-      musicLabel.textContent = 'Pause Music';
-    }).catch(() => {});
-  }
-});
-const revealElements = document.querySelectorAll('.reveal');
-
-function showVisibleElements() {
-  revealElements.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.9) {
-      el.classList.add('active');
+    if (!isPlaying && bgMusic && musicLabel) {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicLabel.textContent = 'Pause Music';
+      }).catch(() => {});
     }
   });
 }
-
-window.addEventListener('scroll', showVisibleElements);
-window.addEventListener('load', showVisibleElements);
-showVisibleElements();
