@@ -120,3 +120,17 @@ celebrateBtn.addEventListener('click', () => {
     }).catch(() => {});
   }
 });
+const revealElements = document.querySelectorAll('.reveal');
+
+function showVisibleElements() {
+  revealElements.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.9) {
+      el.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', showVisibleElements);
+window.addEventListener('load', showVisibleElements);
+showVisibleElements();
