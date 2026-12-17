@@ -119,11 +119,32 @@ body {
 
 .btn-gold {
   display: inline-block;
-  padding: 14px 36px;
+  padding: 14px 34px;
   border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--bg-dark);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+}
+
+.btn-outline-gold {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
   background: transparent;
   color: var(--gold-light);
-  text-decoration: none;
   font-family: var(--font-sans);
   font-size: 0.8rem;
   letter-spacing: 2px;
@@ -132,10 +153,9 @@ body {
   transition: all 0.35s ease;
 }
 
-.btn-gold:hover {
-  background: var(--gold);
-  color: var(--bg-dark);
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+.btn-outline-gold:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.14);
 }
 
 /* Sections */
@@ -158,7 +178,7 @@ body {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 400;
   color: var(--gold-light);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 /* Profile */
@@ -255,24 +275,164 @@ body {
   margin-top: 6px;
 }
 
-/* Wish / Cake Video */
+/* Wish / Interactive Cake */
 .text-center {
   text-align: center;
 }
 
-.cake-wrap {
-  max-width: 340px;
-  margin: 30px auto 36px;
+.wish-hint {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 10px;
 }
 
-.cake-video {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  display: block;
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+.candle-status {
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.cake-stage {
+  max-width: 340px;
+  margin: 0 auto 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candles-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 22px;
+  height: 76px;
+  z-index: 3;
+  margin-bottom: -4px;
+}
+
+.candle {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px;
+  transition: transform 0.2s ease;
+}
+
+.candle:hover {
+  transform: translateY(-3px);
+}
+
+.stick {
+  width: 10px;
+  height: 44px;
+  border-radius: 4px 4px 2px 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f3e5ab,
+    #f3e5ab 5px,
+    #b8860b 5px,
+    #b8860b 10px
+  );
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.flame {
+  width: 12px;
+  height: 20px;
+  margin-bottom: 3px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff7cc 0%, #ffbe0b 55%, #ff6b00 100%);
+  box-shadow: 0 0 14px rgba(255, 190, 11, 0.9), 0 0 26px rgba(212, 175, 55, 0.6);
+  transform-origin: bottom center;
+  animation: flicker 0.45s infinite alternate ease-in-out;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.candle.lit .flame {
+  opacity: 1;
+}
+
+.smoke {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(230, 230, 230, 0.35);
+  filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.candle.blown .smoke {
+  animation: smokeRise 1.1s ease-out forwards;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(3deg);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.6;
+    transform: translateY(4px) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) translateX(6px) scale(1.5);
+  }
+}
+
+.cake-body {
+  width: 250px;
+  border-radius: 14px 14px 8px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+  background: #241812;
+}
+
+.cake-icing {
+  height: 28px;
+  background: linear-gradient(90deg, #c99b2e, #f3e5ab, #d4af37);
+}
+
+.cake-cream-line {
+  height: 10px;
+  background: #3b261d;
+}
+
+.cake-base {
+  height: 82px;
+  background: linear-gradient(180deg, #2b1b14 0%, #170e0a 100%);
+}
+
+.cake-plate {
+  width: 290px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6e5618, #f3e5ab, #b8860b, #6e5618);
+  margin-top: 4px;
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.2);
+}
+
+.wish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
 }
 
 .wish-message {
@@ -313,5 +473,9 @@ body {
   .profile-grid {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .candles-row {
+    gap: 14px;
   }
 }
